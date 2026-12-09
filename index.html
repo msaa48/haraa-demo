@@ -342,7 +342,17 @@ function add(role, text) {
   const d = document.createElement("div");
   const fake = mode === "bad" && role === "model";
   d.className = "m " + (role === "user" ? "u" : "a") + (fake ? " fake" : "");
-  d.appendChild(document.createTextNode(text));
+  if (role === "model" && !fake) {
+    const re = /(?<!\d)(?:\+?20[\s-]?|0)1[0125](?:[\s-]?\d){8}(?!\d)/g; let last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) d.appendChild(document.createTextNode(text.slice(last, m.index)));
+      let n = m[0].replace(/\D/g, ""); if (n[0] === "0") n = "20" + n.slice(1);
+      const a = document.createElement("a"); a.href = "https://wa.me/" + n; a.target = "_blank"; a.rel = "noopener"; a.textContent = m[0];
+      a.style.cssText = "color:inherit;font-weight:700;text-decoration:underline;direction:ltr;unicode-bidi:embed";
+      d.appendChild(a); last = m.index + m[0].length;
+    }
+    if (last < text.length) d.appendChild(document.createTextNode(text.slice(last)));
+  } else d.appendChild(document.createTextNode(text));
   if (fake) { const s = document.createElement("span"); s.className = "fk"; s.textContent = "⚠ رد وهمي: معلومة مخترعة"; d.appendChild(s); }
   $("msgs").appendChild(d); $("msgs").scrollTop = 1e9; return d;
 }
