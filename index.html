@@ -132,6 +132,10 @@ h2.s{color:var(--n);font-size:1.25rem;margin:26px 0 10px;border-inline-start:4px
 #dp .pc2 button{font:inherit;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;background:var(--n);color:#fff}
 #dp .pc2 button.x{background:var(--r)}
 #dp .msg{font-weight:700;min-height:1.4em}
+.hero .wm,.hero .lg{filter:drop-shadow(0 2px 8px rgba(0,0,0,.65))}
+.hero p,.hero .chips span{text-shadow:0 1px 8px rgba(0,0,0,.75)}
+.hero{padding-bottom:40px}
+.pick{margin-top:26px}
 </style>
 </head>
 <body>
@@ -144,6 +148,10 @@ h2.s{color:var(--n);font-size:1.25rem;margin:26px 0 10px;border-inline-start:4px
   <div class="chips"><span>ريتاج 1</span><span>ريتاج 2</span><span>ريتاج أوركيد</span><span>ريتاج تشانس</span></div>
 </section>
 <main>
+  <section class="vid" id="vd"><img alt="لقطات من مشروعات حراء" width="200" height="115" loading="lazy" decoding="async"></section>
+  <h2 class="s" id="pj0">مشروعاتنا</h2><div id="pj"></div>
+  <h2 class="s">المولات</h2><div id="ml"></div>
+  <h2 class="s">نجاحات وشراكات</h2><div class="pr" id="pr"></div>
   <section class="pick">
     <h2>جرّب الفرق بنفسك: اختار المساعد</h2>
     <div class="grid">
@@ -153,10 +161,6 @@ h2.s{color:var(--n);font-size:1.25rem;margin:26px 0 10px;border-inline-start:4px
         <small>بيرد من بيانات الشركة بس، وعمره ما يخترع سعر أو موعد، ولما مايعرفش بيحوّلك للفريق على واتساب.</small></button>
     </div>
   </section>
-  <section class="vid" id="vd"><img alt="لقطات من مشروعات حراء" width="200" height="115" loading="lazy" decoding="async"></section>
-  <h2 class="s" id="pj0">مشروعاتنا</h2><div id="pj"></div>
-  <h2 class="s">المولات</h2><div id="ml"></div>
-  <h2 class="s">نجاحات وشراكات</h2><div class="pr" id="pr"></div>
   <section class="contact" id="ct">
     <h2 style="margin-bottom:8px">تواصل معنا</h2>
     <p id="ad" style="margin-bottom:10px"></p>
@@ -244,7 +248,7 @@ function cards(list, box) {
   });
 }
 cards(SITE.projects, "pj"); cards(SITE.malls, "ml");
-if (IMG.hero) { const hr = document.querySelector(".hero"); hr.classList.add("hasimg"); hr.style.backgroundImage = "linear-gradient(rgba(17,26,63,.25),rgba(17,26,63,.5)),url(" + IMG.hero + ")"; }
+if (IMG.hero) { const hr = document.querySelector(".hero"); hr.classList.add("hasimg"); hr.style.backgroundImage = "linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.72)),url(" + IMG.hero + ")"; }
 
 // الفيديو (GIF) متضمّن جوّا الملف نفسه
 (function () { const im = document.querySelector("#vd img"); if (im && IMG.clip) im.src = IMG.clip; else if (im) document.getElementById("vd").classList.add("off"); })();
